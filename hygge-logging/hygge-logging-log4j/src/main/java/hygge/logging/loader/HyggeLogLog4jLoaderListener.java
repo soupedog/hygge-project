@@ -16,7 +16,6 @@
 
 package hygge.logging.loader;
 
-import hygge.commons.spring.listener.HyggeSpringContextInitListener;
 import hygge.logging.enums.OutputModeEnum;
 import hygge.logging.log4j.configuration.HyggeLg4jConfiguration;
 import hygge.logging.util.HyggeLog4JPatterHelper;
@@ -57,10 +56,6 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 public class HyggeLogLog4jLoaderListener implements Ordered, ApplicationListener<ApplicationEnvironmentPreparedEvent> {
     public static final String LOGGER_PREFIX = "Hygge";
     private static final Logger log = LogManager.getLogger(HyggeLogLog4jLoaderListener.class);
-    /**
-     * 此对象和 HyggeLogLog4jLoaderListener 其实没关系，只是希望是在日志配置完毕后再输出 HyggeContext 内容，故放在此处
-     */
-    private static Logger logForHyggeSpringContext = LogManager.getLogger(HyggeSpringContextInitListener.class);
 
     @Override
     public int getOrder() {

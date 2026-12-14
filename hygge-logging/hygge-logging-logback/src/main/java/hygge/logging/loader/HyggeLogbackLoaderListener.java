@@ -26,7 +26,6 @@ import ch.qos.logback.core.encoder.LayoutWrappingEncoder;
 import ch.qos.logback.core.rolling.RollingFileAppender;
 import ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy;
 import ch.qos.logback.core.util.FileSize;
-import hygge.commons.spring.listener.HyggeSpringContextInitListener;
 import hygge.logging.enums.OutputModeEnum;
 import hygge.logging.logback.configuration.HyggeLogbackConfiguration;
 import hygge.logging.logback.converter.HyggeLogbackEscapeExtendedThrowableProxyConverter;
@@ -60,10 +59,6 @@ import java.util.Map;
  */
 public class HyggeLogbackLoaderListener implements Ordered, ApplicationListener<ApplicationEnvironmentPreparedEvent> {
     private static final Logger log = ((LoggerContext) LoggerFactory.getILoggerFactory()).getLogger(HyggeLogbackLoaderListener.class);
-    /**
-     * 此对象和 HyggeLogbackLoaderListener 其实没关系，只是希望是在日志配置完毕后再输出 HyggeContext 内容，故放在此处
-     */
-    private final Logger logForHyggeSpringContext = ((LoggerContext) LoggerFactory.getILoggerFactory()).getLogger(HyggeSpringContextInitListener.class);
 
     @Override
     public int getOrder() {

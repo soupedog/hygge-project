@@ -113,7 +113,10 @@ public abstract class HyggeLogConfiguration {
 
         sharedCheckAndInit();
 
-        exclusiveCheckAndInit();
+        // 如果日志功能开启
+        if (this.enable) {
+            exclusiveCheckAndInit();
+        }
     }
 
     /**
@@ -162,6 +165,11 @@ public abstract class HyggeLogConfiguration {
         this.version = parameterHelper.stringOfNullable(this.version, "1.0.0");
 
         this.enable = parameterHelper.booleanFormatOfNullable(ConfigKey.ENABLE.getKey(), this.enable, true);
+
+        // 如果日志功能未开启，后续不需要操作
+        if (!this.enable) {
+            return;
+        }
 
         this.enableRootOverride = parameterHelper.booleanFormatOfNullable(ConfigKey.ROOT_OVERRIDE.getKey(), this.enableRootOverride, true);
         this.enableJsonMode = parameterHelper.booleanFormatOfNullable(ConfigKey.ENABLE_JSON_MODE.getKey(), this.enableJsonMode, false);
