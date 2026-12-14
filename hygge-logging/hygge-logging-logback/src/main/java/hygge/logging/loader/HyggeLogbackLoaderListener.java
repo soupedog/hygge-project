@@ -26,7 +26,6 @@ import ch.qos.logback.core.encoder.LayoutWrappingEncoder;
 import ch.qos.logback.core.rolling.RollingFileAppender;
 import ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy;
 import ch.qos.logback.core.util.FileSize;
-import hygge.commons.spring.HyggeSpringContext;
 import hygge.commons.spring.listener.HyggeSpringContextInitListener;
 import hygge.logging.enums.OutputModeEnum;
 import hygge.logging.logback.configuration.HyggeLogbackConfiguration;
@@ -79,9 +78,6 @@ public class HyggeLogbackLoaderListener implements Ordered, ApplicationListener<
             loadLogback(configuration);
             log.info("HyggeLoggerLogback init success");
         }
-
-        String logInfo = "HyggeContext init success:" + HyggeSpringContext.toJsonVale();
-        logForHyggeSpringContext.info(logInfo);
     }
 
     protected void loadLogback(HyggeLogbackConfiguration configuration) {

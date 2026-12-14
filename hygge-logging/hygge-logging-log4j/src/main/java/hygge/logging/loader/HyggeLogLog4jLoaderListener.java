@@ -16,7 +16,6 @@
 
 package hygge.logging.loader;
 
-import hygge.commons.spring.HyggeSpringContext;
 import hygge.commons.spring.listener.HyggeSpringContextInitListener;
 import hygge.logging.enums.OutputModeEnum;
 import hygge.logging.log4j.configuration.HyggeLg4jConfiguration;
@@ -76,9 +75,6 @@ public class HyggeLogLog4jLoaderListener implements Ordered, ApplicationListener
             loadLog4j(configuration);
             log.info("HyggeLoggerLog4j init success");
         }
-
-        String logInfo = "HyggeContext init success:" + HyggeSpringContext.toJsonVale();
-        logForHyggeSpringContext.info(logInfo);
     }
 
     protected void loadLog4j(HyggeLg4jConfiguration hyggeLg4jConfiguration) {
